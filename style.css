@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-dark: #121212;
+    --bg-card: #1e1e1e;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Navbar */
+nav {
+    background-color: var(--bg-card);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #333;
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--accent);
+}
+
+/* Main Container */
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 5%;
+}
+
+/* Typography */
+h1, h2, h3 { color: #ffffff; margin-bottom: 1rem; }
+p { color: var(--text-muted); margin-bottom: 1.5rem; }
+
+/* Images */
+img {
+    max-width: 100%;
+    border-radius: 8px;
+    display: block;
+}
+
+.hero-img { width: 100%; height: 400px; object-fit: cover; margin-bottom: 2rem; }
+
+/* Grid Layouts */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+
+/* Cards (Profil & Materi) */
+.card {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid #333;
+    transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-5px); }
+.card img { width: 100%; height: 200px; object-fit: cover; margin-bottom: 1rem; }
+
+/* Timeline Interaktif (Materi) */
+.timeline { border-left: 4px solid var(--accent); padding-left: 1.5rem; margin-top: 2rem; }
+.timeline-item { margin-bottom: 2rem; position: relative; }
+.timeline-item::before {
+    content: ''; position: absolute; left: -1.9rem; top: 0;
+    width: 16px; height: 16px; border-radius: 50%;
+    background-color: var(--accent);
+}
+
+/* Galeri Interaktif (Zoomable) */
+.gallery-img { cursor: pointer; transition: 0.3s; height: 250px; object-fit: cover; }
+.gallery-img:hover { opacity: 0.7; transform: scale(1.02); }
+
+/* Modal Lightbox (JS) */
+.modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+    width: 100%; height: 100%; background-color: rgba(0,0,0,0.9);
+    justify-content: center; align-items: center;
+}
+.modal-content { max-width: 90%; max-height: 90%; border-radius: 8px; }
+.close { position: absolute; top: 20px; right: 35px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; }
+
+/* Footer */
+footer {
+    text-align: center; padding: 2rem; background-color: var(--bg-card);
+    margin-top: 4rem; border-top: 1px solid #333; color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    nav { flex-direction: column; gap: 1rem; }
+}
